@@ -9,8 +9,8 @@ android {
         applicationId = "com.antonio.volumenplus"
         minSdk = 28
         targetSdk = 34
-        versionCode = 2
-        versionName = "1.1"
+        versionCode = 3
+        versionName = "1.2"
     }
     sourceSets["main"].manifest.srcFile("AndroidManifest.xml")
     sourceSets["main"].java.srcDirs("src")

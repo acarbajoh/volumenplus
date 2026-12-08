@@ -43,8 +43,8 @@ class MainActivity : Activity() {
         })
         root.addView(sysText); root.addView(sysBar)
 
-        // 2) Ajuste fino: de -60 dB (mucho más bajo que el mínimo) a +15 dB, pasos de 0,5 dB
-        val minHalf = -120; val maxHalf = maxBoostDb * 2
+        // 2) Ajuste fino: de -90 dB (mucho más bajo que el mínimo) a +15 dB, pasos de 0,5 dB
+        val minHalf = -180; val maxHalf = maxBoostDb * 2
         val adjText = label("")
         val adjBar = SeekBar(this).apply { max = maxHalf - minHalf; progress = prefs.getInt("half", 0) - minHalf }
         fun half() = adjBar.progress + minHalf
@@ -59,10 +59,17 @@ class MainActivity : Activity() {
             prefs.edit().putInt("half", half()).apply(); updAdj(); applyGain(half())
         })
         root.addView(adjText); root.addView(adjBar)
+        val statusText = label("", 14f).apply { setTextColor(Color.parseColor("#80CBC4")) }
+        root.addView(statusText)
+        val h = android.os.Handler(mainLooper)
+        val poll = object : Runnable { override fun run() {
+            statusText.text = "Estado: " + (prefs.getString("status", null) ?: "sin ajuste aplicado")
+            h.postDelayed(this, 700) } }
+        h.post(poll)
 
         // Botones rápidos
         val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; setPadding(0, 32, 0, 0) }
-        listOf("Mínimo -60" to -120, "Noche -45" to -90, "Bajo -30" to -60, "Normal" to 0).forEach { (t, v) ->
+        listOf("Mín -90" to -180, "-70" to -140, "-50" to -100, "Normal" to 0).forEach { (t, v) ->
             row.addView(Button(this).apply {
                 text = t
                 setOnClickListener { adjBar.progress = v - minHalf }
