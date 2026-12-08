@@ -43,8 +43,8 @@ class MainActivity : Activity() {
         })
         root.addView(sysText); root.addView(sysBar)
 
-        // 2) Ajuste fino: de -40 dB (mucho más bajo que el mínimo) a +15 dB, pasos de 0,5 dB
-        val minHalf = -80; val maxHalf = maxBoostDb * 2
+        // 2) Ajuste fino: de -60 dB (mucho más bajo que el mínimo) a +15 dB, pasos de 0,5 dB
+        val minHalf = -120; val maxHalf = maxBoostDb * 2
         val adjText = label("")
         val adjBar = SeekBar(this).apply { max = maxHalf - minHalf; progress = prefs.getInt("half", 0) - minHalf }
         fun half() = adjBar.progress + minHalf
@@ -62,7 +62,7 @@ class MainActivity : Activity() {
 
         // Botones rápidos
         val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; setPadding(0, 32, 0, 0) }
-        listOf("Noche -30" to -60, "Bajo -15" to -30, "Normal" to 0, "+10" to 20).forEach { (t, v) ->
+        listOf("Mínimo -60" to -120, "Noche -45" to -90, "Bajo -30" to -60, "Normal" to 0).forEach { (t, v) ->
             row.addView(Button(this).apply {
                 text = t
                 setOnClickListener { adjBar.progress = v - minHalf }
